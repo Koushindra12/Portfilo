@@ -172,11 +172,31 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('scroll', activateLink, { passive: true });
 
   /* ──────────────────────────────────────────
+<<<<<<< HEAD
      6. LIGHT THEME — PERMANENT DEFAULT
   ────────────────────────────────────────── */
   // Light theme is permanently set. No toggle functionality needed.
   document.documentElement.setAttribute('data-theme', 'light');
   localStorage.removeItem('kk-theme');
+=======
+     6. DARK / LIGHT MODE TOGGLE
+  ────────────────────────────────────────── */
+  const themeToggle = document.getElementById('themeToggle');
+  const themeIcon   = document.getElementById('themeIcon');
+  const html        = document.documentElement;
+
+  const savedTheme = localStorage.getItem('kk-theme') || 'dark';
+  html.setAttribute('data-theme', savedTheme);
+  themeIcon.className = savedTheme === 'dark' ? 'fas fa-moon' : 'fas fa-sun';
+
+  themeToggle.addEventListener('click', () => {
+    const isDark = html.getAttribute('data-theme') === 'dark';
+    const next   = isDark ? 'light' : 'dark';
+    html.setAttribute('data-theme', next);
+    localStorage.setItem('kk-theme', next);
+    themeIcon.className = next === 'dark' ? 'fas fa-moon' : 'fas fa-sun';
+  });
+>>>>>>> 51adaa254985e4533926d5fc2f8357313cf399a7
 
   /* ──────────────────────────────────────────
      7. TYPING ANIMATION
@@ -326,6 +346,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   /* ──────────────────────────────────────────
+<<<<<<< HEAD
      12b. HERO IMAGE 3D TILT
   ────────────────────────────────────────── */
   const heroImgWrapper = document.getElementById('heroImgWrapper');
@@ -392,6 +413,8 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   /* ──────────────────────────────────────────
+=======
+>>>>>>> 51adaa254985e4533926d5fc2f8357313cf399a7
      13. CONTACT FORM
   ────────────────────────────────────────── */
   const contactForm = document.getElementById('contactForm');
