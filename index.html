@@ -1,78 +1,64 @@
 <!DOCTYPE html>
-<<<<<<< HEAD
-<html lang="en" data-theme="light">
-=======
 <html lang="en" data-theme="dark">
->>>>>>> 51adaa254985e4533926d5fc2f8357313cf399a7
 
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description"
-    content="Koushindra Kumar — Full Stack Developer. Building modern, responsive web applications with passion and precision." />
+    content="Koushindra Kumar — Full Stack Developer & Python Engineer. Building modern, performant web applications with passion and precision." />
   <meta name="keywords"
-    content="Koushindra Kumar, Full Stack Developer, Web Developer, Portfolio, Python, JavaScript, Flask" />
+    content="Koushindra Kumar, Full Stack Developer, Web Developer, Portfolio, Python, JavaScript, Flask, React, Next.js" />
   <meta name="author" content="Koushindra Kumar" />
+  <meta name="theme-color" content="#09090b" />
   <meta property="og:title" content="Koushindra Kumar | Full Stack Developer" />
-  <meta property="og:description" content="Building modern, responsive web applications with passion and precision." />
+  <meta property="og:description" content="Building modern, performant web applications with passion and precision." />
   <meta property="og:type" content="website" />
   <title>Koushindra Kumar | Full Stack Developer</title>
+
+  <!-- Prevent theme flash before paint -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('kk-theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (e) { }
+    })();
+  </script>
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=Fira+Code:wght@400;500;600&display=swap"
     rel="stylesheet" />
 
   <!-- Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
-  <!-- CSS -->
+  <!-- Stylesheet -->
   <link rel="stylesheet" href="style.css" />
 </head>
 
 <body>
+  <a href="#mainContent" class="skip-link">Skip to main content</a>
 
-  <!-- ====== BACKGROUND ====== -->
-  <div class="bg-blobs">
-    <div class="blob blob-1"></div>
-    <div class="blob blob-2"></div>
-    <div class="blob blob-3"></div>
-  </div>
-  <canvas id="particlesCanvas"></canvas>
+  <!-- Ambient Architectural Background -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
 
-<<<<<<< HEAD
-  <!-- 3D Floating Geometric Shapes -->
-  <div class="geo-shapes" aria-hidden="true">
-    <div class="geo-shape geo-shape-1"></div>
-    <div class="geo-shape geo-shape-2"></div>
-    <div class="geo-shape geo-shape-3"></div>
-    <div class="geo-shape geo-shape-4"></div>
-    <div class="geo-shape geo-shape-5"></div>
-  </div>
-
-=======
->>>>>>> 51adaa254985e4533926d5fc2f8357313cf399a7
-  <!-- ====== LOADER ====== -->
-  <div id="loader">
-    <div class="loader-inner">
-      <div class="loader-logo">&lt;KK /&gt;</div>
-      <div class="loader-track">
-        <div class="loader-fill"></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ====== CUSTOM CURSOR ====== -->
-  <div class="cursor" id="cursor"></div>
-  <div class="cursor-follower" id="cursorFollower"></div>
+  <!-- Scroll Progress Indicator -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
   <!-- ====== NAVBAR ====== -->
-  <nav class="navbar" id="navbar">
-    <div class="nav-container">
-      <a href="#home" class="nav-logo" id="navLogo">
-        <span class="logo-bracket">&lt;</span><span class="logo-text">KK</span><span class="logo-bracket"> /&gt;</span>
+  <header class="navbar" id="navbar">
+    <nav class="nav-container" aria-label="Main navigation">
+      <a href="#home" class="nav-logo" id="navLogo" aria-label="Koushindra Kumar - Home">
+        <span class="logo-mark" aria-hidden="true">&lt;</span>
+        <span class="logo-text">KK</span>
+        <span class="logo-mark" aria-hidden="true">/&gt;</span>
       </a>
 
       <ul class="nav-menu" id="navMenu">
@@ -81,1027 +67,1185 @@
         <li><a href="#skills" class="nav-link" data-section="skills">Skills</a></li>
         <li><a href="#projects" class="nav-link" data-section="projects">Projects</a></li>
         <li><a href="#certificates" class="nav-link" data-section="certificates">Certificates</a></li>
-        <li><a href="#education" class="nav-link" data-section="education">Education</a></li>
+        <li><a href="#education" class="nav-link" data-section="education">Journey</a></li>
         <li><a href="#achievements" class="nav-link" data-section="achievements">Achievements</a></li>
         <li><a href="#contact" class="nav-link" data-section="contact">Contact</a></li>
       </ul>
 
       <div class="nav-actions">
-<<<<<<< HEAD
-=======
-        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
-          <i class="fas fa-moon" id="themeIcon"></i>
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle dark and light theme"
+          title="Toggle theme">
+          <i class="fas fa-sun" id="themeIcon" aria-hidden="true"></i>
         </button>
->>>>>>> 51adaa254985e4533926d5fc2f8357313cf399a7
-        <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
-          <span></span><span></span><span></span>
+        <a href="Koushindra.pdf" download="Koushindra.pdf" class="nav-resume-btn" aria-label="Download Resume PDF">
+          <i class="fas fa-download" aria-hidden="true"></i>
+          <span>Resume</span>
+        </a>
+        <button type="button" class="hamburger" id="hamburger" aria-label="Open navigation menu" aria-expanded="false"
+          aria-controls="navMenu">
+          <span></span>
+          <span></span>
+          <span></span>
         </button>
       </div>
-    </div>
-  </nav>
+    </nav>
+  </header>
 
-  <!-- ====== HERO ====== -->
-  <section id="home" class="hero">
-    <div class="container">
-      <div class="hero-content">
+  <main id="mainContent">
 
-        <!-- Text Column -->
-        <div class="hero-text reveal">
-          <div class="hero-badge">
-            <span class="badge-dot"></span>
-            Open To Internship &amp; Opportunities
-          </div>
+    <!-- ====== HERO ====== -->
+    <section id="home" class="hero">
+      <div class="container">
+        <div class="hero-content">
 
-          <p class="hero-greeting">Hello World! 👋 I'm</p>
-          <h1 class="hero-title">
-            <span class="gradient-text">Koushindra</span><br>Kumar
-          </h1>
-
-          <div class="hero-role">
-            <span>I'm a </span>
-            <span class="typed-text" id="typedText"></span>
-            <span class="typed-cursor">|</span>
-          </div>
-
-          <p class="hero-desc">
-            Crafting modern, performant &amp; accessible web experiences with clean code and creative solutions. Based
-            in Saharanpur, UP, India.
-          </p>
-
-          <div class="hero-actions">
-            <a href="Koushindra.pdf" download class="btn btn-primary" id="downloadResumeBtn">
-              <i class="fas fa-download"></i> Download Resume
-            </a>
-            <a href="#projects" class="btn btn-outline" id="viewProjectsBtn">
-              <i class="fas fa-rocket"></i> View Projects
-            </a>
-            <a href="#contact" class="btn btn-ghost" id="contactHeroBtn">
-              <i class="fas fa-paper-plane"></i> Contact Me
-            </a>
-          </div>
-
-          <div class="hero-socials">
-            <a href="https://github.com/koushindra12" target="_blank" rel="noopener" class="social-icon"
-              aria-label="GitHub">
-              <i class="fab fa-github"></i>
-            </a>
-            <a href="https://linkedin.com/in/koushindra-kumar" target="_blank" rel="noopener" class="social-icon"
-              aria-label="LinkedIn">
-              <i class="fab fa-linkedin-in"></i>
-            </a>
-            <a href="mailto:koushindarkumar728@gmail.com" class="social-icon" aria-label="Email">
-              <i class="fas fa-envelope"></i>
-            </a>
-            <a href="https://twitter.com/koushindra12" target="_blank" rel="noopener" class="social-icon"
-              aria-label="Twitter">
-              <i class="fab fa-x-twitter"></i>
-            </a>
-          </div>
-        </div>
-
-        <!-- Image Column -->
-        <div class="hero-image-col reveal-right">
-<<<<<<< HEAD
-          <div class="hero-img-wrapper tilt-card" id="heroImgWrapper">
-=======
-          <div class="hero-img-wrapper">
->>>>>>> 51adaa254985e4533926d5fc2f8357313cf399a7
-            <div class="hero-img-glow"></div>
-            <img src="profile.jpeg" alt="Koushindra Kumar — Full Stack Developer" class="profile-img" />
-            <div class="img-ring ring-1"></div>
-            <div class="img-ring ring-2"></div>
-
-
-            <!-- Floating Tech Icons -->
-            <div class="tech-icon"><i class="fab fa-html5"></i></div>
-            <div class="tech-icon"><i class="fab fa-css3-alt"></i></div>
-            <div class="tech-icon"><i class="fab fa-js"></i></div>
-            <div class="tech-icon"><i class="fab fa-python"></i></div>
-            <div class="tech-icon"><i class="fab fa-react"></i></div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-
-    <a href="#about" class="scroll-indicator" aria-label="Scroll down">
-      <i class="fas fa-chevron-down"></i>
-    </a>
-  </section>
-
-  <!-- ====== STATS ====== -->
-  <section class="stats-section">
-    <div class="container">
-      <div class="stats-grid">
-        <div class="stat-card reveal">
-          <div class="stat-icon"><i class="fas fa-code-branch"></i></div>
-          <div class="stat-number-wrap">
-            <span class="stat-number" data-target="3">0</span>
-            <span class="stat-plus">+</span>
-          </div>
-          <div class="stat-label">Projects Completed</div>
-        </div>
-        <div class="stat-card reveal" style="transition-delay:.1s">
-          <div class="stat-icon"><i class="fas fa-certificate"></i></div>
-          <div class="stat-number-wrap">
-            <span class="stat-number" data-target="3">0</span>
-            <span class="stat-plus">+</span>
-          </div>
-          <div class="stat-label">Certifications</div>
-        </div>
-        <div class="stat-card reveal" style="transition-delay:.2s">
-          <div class="stat-icon"><i class="fas fa-trophy"></i></div>
-          <div class="stat-number-wrap">
-            <span class="stat-number" data-target="1">0</span>
-            <span class="stat-plus">+</span>
-          </div>
-          <div class="stat-label">Hackathons</div>
-        </div>
-        <div class="stat-card reveal" style="transition-delay:.3s">
-          <div class="stat-icon"><i class="fas fa-coffee"></i></div>
-          <div class="stat-number-wrap">
-            <span class="stat-number" data-target="10">0</span>
-            <span class="stat-plus">+</span>
-          </div>
-          <div class="stat-label">Cups of Coffee</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ====== ABOUT ====== -->
-  <section id="about" class="section">
-    <div class="container">
-      <div class="section-header reveal">
-        <span class="section-tag">Get to know me</span>
-        <h2 class="section-title">About <span class="gradient-text">Me</span></h2>
-      </div>
-
-      <div class="about-grid">
-        <div class="about-image-col reveal-left">
-          <div class="about-img-wrapper">
-            <img src="profile.jpeg" alt="Koushindra Kumar" class="about-img" />
-            <div class="about-img-decoration"></div>
-            <div class="about-exp-badge">
-              <span class="exp-number">0.5+</span>
-              <span class="exp-label">Years<br>Experience</span>
+          <!-- Left Column -->
+          <div class="hero-text reveal revealed">
+            <div class="hero-badge">
+              <span class="badge-pulse" aria-hidden="true"></span>
+              <span>Open To Internship &amp; Opportunities</span>
             </div>
-          </div>
-        </div>
 
-        <div class="about-content reveal-right">
-          <h3 class="about-heading">Full Stack Developer &amp; Problem Solver</h3>
-          <p class="about-text">
-            I'm a passionate Full Stack Developer currently pursuing B.Tech in Computer Science &amp; Engineering at
-            Shobhit University, Gangoh. I specialize in building clean, efficient, and user-friendly digital
-            experiences.
-          </p>
-<<<<<<< HEAD
-=======
-          <p class="about-text">
-            Currently working as a Frontend Developer Intern at TechSolutions Pvt. Ltd., where I develop responsive web
-            interfaces and collaborate with backend teams on Python/Flask integrations. I love turning complex problems
-            into simple, elegant solutions.
-          </p>
+            <p class="hero-greeting">Hello World! 👋 I'm</p>
+            <h1 class="hero-title">
+              <span class="gradient-text">Koushindra</span> Kumar
+            </h1>
 
->>>>>>> 51adaa254985e4533926d5fc2f8357313cf399a7
-          <div class="about-info-grid">
-            <div class="info-item">
-              <i class="fas fa-map-marker-alt"></i>
-              <span>Saharanpur, UP, India</span>
+            <div class="hero-role" aria-live="polite">
+              <span class="role-prefix">I build</span>
+              <span class="typed-text" id="typedText">Full Stack Applications</span>
+              <span class="typed-cursor" aria-hidden="true"></span>
             </div>
-            <div class="info-item">
-              <i class="fas fa-graduation-cap"></i>
-              <span>B.Tech CSE (2023–2027)</span>
+
+            <p class="hero-desc">
+              Crafting modern, performant &amp; accessible web experiences with clean
+              code and creative solutions. Based in Saharanpur, UP, India.
+            </p>
+
+            <div class="hero-actions">
+              <a href="Koushindra.pdf" download="Koushindra.pdf" class="btn btn-primary" id="downloadResumeBtn">
+                <i class="fas fa-download" aria-hidden="true"></i>
+                <span>Download Resume</span>
+              </a>
+              <a href="#projects" class="btn btn-outline" id="viewProjectsBtn">
+                <i class="fas fa-rocket" aria-hidden="true"></i>
+                <span>View Projects</span>
+              </a>
+              <a href="#contact" class="btn btn-ghost" id="contactHeroBtn">
+                <i class="fas fa-paper-plane" aria-hidden="true"></i>
+                <span>Contact Me</span>
+              </a>
             </div>
-            <div class="info-item">
-              <i class="fas fa-briefcase"></i>
-              <span>Open to Opportunities</span>
-            </div>
-            <div class="info-item">
-              <i class="fas fa-envelope"></i>
-              <span>koushindarkumar728@gmail.com</span>
+
+            <div class="hero-socials">
+              <a href="https://github.com/koushindra12" target="_blank" rel="noopener noreferrer" class="social-icon"
+                aria-label="GitHub Profile">
+                <i class="fab fa-github" aria-hidden="true"></i>
+              </a>
+              <a href="https://linkedin.com/in/koushindra-kumar" target="_blank" rel="noopener noreferrer"
+                class="social-icon" aria-label="LinkedIn Profile">
+                <i class="fab fa-linkedin-in" aria-hidden="true"></i>
+              </a>
+              <a href="mailto:koushindarkumar728@gmail.com" class="social-icon" aria-label="Send Email">
+                <i class="fas fa-envelope" aria-hidden="true"></i>
+              </a>
+              <a href="https://twitter.com/koushindra12" target="_blank" rel="noopener noreferrer" class="social-icon"
+                aria-label="Twitter Profile">
+                <i class="fab fa-x-twitter" aria-hidden="true"></i>
+              </a>
             </div>
           </div>
 
-          <a href="Koushindra.pdf" download class="btn btn-primary" id="aboutResumeBtn">
-            <i class="fas fa-download"></i> Download Resume
-          </a>
+          <!-- Right Column: Profile Showcase Card -->
+          <div class="hero-image-col reveal-right revealed">
+            <div class="hero-profile-card" id="heroImgWrapper">
+              <div class="profile-card-header">
+                <div class="window-dots" aria-hidden="true">
+                  <span></span><span></span><span></span>
+                </div>
+                <span class="profile-card-path">koushindra.dev</span>
+                <span class="profile-status-pill">
+                  <span class="status-dot-sm" aria-hidden="true"></span>
+                  Available
+                </span>
+              </div>
+
+              <div class="profile-avatar-stage">
+                <div class="hero-img-glow" aria-hidden="true"></div>
+                <div class="hero-img-frame">
+                  <img src="profile.jpeg" alt="Koushindra Kumar — Full Stack Developer" class="profile-img" width="340"
+                    height="340" />
+                </div>
+              </div>
+
+              <div class="profile-card-meta">
+                <div class="meta-identity">
+                  <strong>Full Stack Developer</strong>
+                  <span><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Saharanpur, India</span>
+                </div>
+                <div class="profile-stack-pills" aria-label="Core technologies">
+                  <span><i class="fab fa-python" aria-hidden="true"></i> Python</span>
+                  <span><i class="fab fa-react" aria-hidden="true"></i> React</span>
+                  <span><i class="fas fa-flask" aria-hidden="true"></i> Flask</span>
+                  <span><i class="fas fa-database" aria-hidden="true"></i> MongoDB</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
         </div>
       </div>
-    </div>
-  </section>
 
-  <!-- ====== SKILLS ====== -->
-  <section id="skills" class="section section-alt">
-    <div class="container">
-      <div class="section-header reveal">
-        <span class="section-tag">What I work with</span>
-        <h2 class="section-title">My <span class="gradient-text">Skills</span></h2>
+      <a href="#about" class="scroll-indicator" aria-label="Scroll down to About section">
+        <span class="scroll-mouse" aria-hidden="true">
+          <span class="scroll-wheel"></span>
+        </span>
+        <span>Scroll</span>
+      </a>
+    </section>
+
+    <!-- ====== STATS ====== -->
+    <section class="stats-section" aria-label="Key Statistics">
+      <div class="container">
+        <div class="stats-grid">
+          <div class="stat-card reveal">
+            <div class="stat-icon" aria-hidden="true"><i class="fas fa-code-branch"></i></div>
+            <div class="stat-number-wrap">
+              <span class="stat-number" data-target="3">3</span>
+              <span class="stat-plus">+</span>
+            </div>
+            <div class="stat-label">Projects Completed</div>
+          </div>
+          <div class="stat-card reveal" style="transition-delay:.08s">
+            <div class="stat-icon" aria-hidden="true"><i class="fas fa-certificate"></i></div>
+            <div class="stat-number-wrap">
+              <span class="stat-number" data-target="3">3</span>
+              <span class="stat-plus">+</span>
+            </div>
+            <div class="stat-label">Certifications</div>
+          </div>
+          <div class="stat-card reveal" style="transition-delay:.16s">
+            <div class="stat-icon" aria-hidden="true"><i class="fas fa-trophy"></i></div>
+            <div class="stat-number-wrap">
+              <span class="stat-number" data-target="2">2</span>
+              <span class="stat-plus">+</span>
+            </div>
+            <div class="stat-label">Hackathons</div>
+          </div>
+          <div class="stat-card reveal" style="transition-delay:.24s">
+            <div class="stat-icon" aria-hidden="true"><i class="fas fa-briefcase"></i></div>
+            <div class="stat-number-wrap">
+              <span class="stat-number" data-target="2">2</span>
+              <span class="stat-plus">+</span>
+            </div>
+            <div class="stat-label">Internships</div>
+          </div>
+        </div>
       </div>
+    </section>
 
-      <div class="skills-tabs reveal">
-        <button class="skill-tab active" data-tab="frontend" id="tab-frontend">
-          <i class="fas fa-laptop-code"></i> Frontend
-        </button>
-        <button class="skill-tab" data-tab="backend" id="tab-backend">
-          <i class="fas fa-server"></i> Backend
-        </button>
-        <button class="skill-tab" data-tab="database" id="tab-database">
-          <i class="fas fa-database"></i> Database
-        </button>
-        <button class="skill-tab" data-tab="tools" id="tab-tools">
-          <i class="fas fa-tools"></i> Tools
-        </button>
+    <!-- ====== ABOUT ====== -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">Get to know me</span>
+          <h2 class="section-title">About <span class="gradient-text">Me</span></h2>
+          <p class="section-subtitle">Passionate developer, creative problem solver, and lifelong learner.</p>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-image-col reveal-left">
+            <div class="about-img-wrapper">
+              <img src="profile.jpeg" alt="Koushindra Kumar" class="about-img" width="400" height="450"
+                loading="lazy" />
+              <div class="about-exp-badge">
+                <span class="exp-number">0.5+</span>
+                <span class="exp-label">Years<br>Experience</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-content reveal-right">
+            <h3 class="about-heading">Full Stack Developer &amp; Problem Solver</h3>
+            <p class="about-text">
+              I'm a passionate Full Stack Developer currently pursuing B.Tech in Computer Science &amp; Engineering at
+              Shobhit University, Gangoh. I specialize in building clean, efficient, and user-friendly digital
+              experiences.
+            </p>
+            <p class="about-text">
+              Currently working as a <strong>Full Stack Developer Intern at ElevanceSkills Pvt. Ltd.</strong>, where I
+              build
+              full-stack applications using React.js, Next.js, Node.js and MongoDB. I love turning complex problems into
+              simple, elegant solutions.
+            </p>
+
+            <div class="about-highlights">
+              <div class="highlight-item">
+                <i class="fas fa-check-circle" aria-hidden="true"></i>
+                <span>Production-deployed full-stack applications</span>
+              </div>
+              <div class="highlight-item">
+                <i class="fas fa-check-circle" aria-hidden="true"></i>
+                <span>Proficient in Python, Flask, React &amp; MongoDB</span>
+              </div>
+              <div class="highlight-item">
+                <i class="fas fa-check-circle" aria-hidden="true"></i>
+                <span>Focus on clean code &amp; accessible UI</span>
+              </div>
+              <div class="highlight-item">
+                <i class="fas fa-check-circle" aria-hidden="true"></i>
+                <span>Active hackathon participant &amp; open source contributor</span>
+              </div>
+            </div>
+
+            <div class="about-info-grid">
+              <div class="info-item">
+                <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+                <span>Saharanpur, UP, India</span>
+              </div>
+              <div class="info-item">
+                <i class="fas fa-graduation-cap" aria-hidden="true"></i>
+                <span>B.Tech CSE (2023–2027)</span>
+              </div>
+              <div class="info-item">
+                <i class="fas fa-briefcase" aria-hidden="true"></i>
+                <span>Open to Opportunities</span>
+              </div>
+              <div class="info-item">
+                <i class="fas fa-envelope" aria-hidden="true"></i>
+                <span>koushindarkumar728@gmail.com</span>
+              </div>
+            </div>
+
+            <div class="about-actions">
+              <a href="Koushindra.pdf" download="Koushindra.pdf" class="btn btn-primary" id="aboutResumeBtn">
+                <i class="fas fa-download" aria-hidden="true"></i>
+                <span>Download Resume</span>
+              </a>
+              <a href="Koushindra.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-outline"
+                id="viewResumeBtn">
+                <i class="fas fa-eye" aria-hidden="true"></i>
+                <span>View Resume</span>
+              </a>
+            </div>
+          </div>
+        </div>
       </div>
+    </section>
 
-      <div class="skills-grid" id="skillsGrid">
-        <!-- Frontend Skills -->
-        <div class="skill-card active" data-category="frontend">
-          <div class="skill-card-top">
-            <div class="skill-icon-wrap" style="color:#f16529"><i class="fab fa-html5"></i></div>
-            <div>
-              <div class="skill-name">HTML5</div>
+    <!-- ====== SKILLS ====== -->
+    <section id="skills" class="section section-alt">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">What I work with</span>
+          <h2 class="section-title">My <span class="gradient-text">Skills</span></h2>
+          <p class="section-subtitle">Technologies and tools I use to bring ideas to life.</p>
+        </div>
+
+        <div class="skills-tabs reveal" role="tablist" aria-label="Skill categories">
+          <button type="button" class="skill-tab active" data-tab="frontend" role="tab" aria-selected="true"
+            id="tab-frontend" aria-controls="skillsGrid">
+            <i class="fas fa-laptop-code" aria-hidden="true"></i>
+            <span>Frontend</span>
+            <span class="tab-count">7</span>
+          </button>
+          <button type="button" class="skill-tab" data-tab="backend" role="tab" aria-selected="false" id="tab-backend"
+            aria-controls="skillsGrid">
+            <i class="fas fa-server" aria-hidden="true"></i>
+            <span>Backend</span>
+            <span class="tab-count">4</span>
+          </button>
+          <button type="button" class="skill-tab" data-tab="database" role="tab" aria-selected="false" id="tab-database"
+            aria-controls="skillsGrid">
+            <i class="fas fa-database" aria-hidden="true"></i>
+            <span>Database</span>
+            <span class="tab-count">3</span>
+          </button>
+          <button type="button" class="skill-tab" data-tab="tools" role="tab" aria-selected="false" id="tab-tools"
+            aria-controls="skillsGrid">
+            <i class="fas fa-tools" aria-hidden="true"></i>
+            <span>Tools</span>
+            <span class="tab-count">5</span>
+          </button>
+          <button type="button" class="skill-tab" data-tab="all" role="tab" aria-selected="false" id="tab-all"
+            aria-controls="skillsGrid">
+            <i class="fas fa-border-all" aria-hidden="true"></i>
+            <span>All</span>
+            <span class="tab-count">19</span>
+          </button>
+        </div>
+
+        <div class="skills-grid" id="skillsGrid" role="tabpanel">
+          <!-- Frontend Skills -->
+          <div class="skill-card active" data-category="frontend">
+            <div class="skill-card-top">
+              <div class="skill-icon-wrap" style="--icon-color:#f16529"><i class="fab fa-html5" aria-hidden="true"></i>
+              </div>
+              <div class="skill-meta">
+                <div class="skill-name">HTML5</div>
+                <div class="skill-level">Expert</div>
+              </div>
               <div class="skill-percent">95%</div>
             </div>
+            <div class="skill-bar-track" aria-hidden="true">
+              <div class="skill-bar-fill" data-width="95"></div>
+            </div>
           </div>
-          <div class="skill-bar-track">
-            <div class="skill-bar-fill" data-width="95"></div>
-          </div>
-        </div>
 
-        <div class="skill-card active" data-category="frontend">
-          <div class="skill-card-top">
-            <div class="skill-icon-wrap" style="color:#264de4"><i class="fab fa-css3-alt"></i></div>
-            <div>
-              <div class="skill-name">CSS3</div>
+          <div class="skill-card active" data-category="frontend">
+            <div class="skill-card-top">
+              <div class="skill-icon-wrap" style="--icon-color:#264de4"><i class="fab fa-css3-alt"
+                  aria-hidden="true"></i></div>
+              <div class="skill-meta">
+                <div class="skill-name">CSS3</div>
+                <div class="skill-level">Expert</div>
+              </div>
               <div class="skill-percent">90%</div>
             </div>
+            <div class="skill-bar-track" aria-hidden="true">
+              <div class="skill-bar-fill" data-width="90"></div>
+            </div>
           </div>
-          <div class="skill-bar-track">
-            <div class="skill-bar-fill" data-width="90"></div>
-          </div>
-        </div>
 
-        <div class="skill-card active" data-category="frontend">
-          <div class="skill-card-top">
-            <div class="skill-icon-wrap" style="color:#f0db4f"><i class="fab fa-js"></i></div>
-            <div>
-              <div class="skill-name">JavaScript</div>
+          <div class="skill-card active" data-category="frontend">
+            <div class="skill-card-top">
+              <div class="skill-icon-wrap" style="--icon-color:#eab308"><i class="fab fa-js" aria-hidden="true"></i>
+              </div>
+              <div class="skill-meta">
+                <div class="skill-name">JavaScript</div>
+                <div class="skill-level">Advanced</div>
+              </div>
               <div class="skill-percent">85%</div>
             </div>
-          </div>
-          <div class="skill-bar-track">
-            <div class="skill-bar-fill" data-width="85"></div>
-          </div>
-        </div>
-
-        <div class="skill-card active" data-category="frontend">
-          <div class="skill-card-top">
-            <div class="skill-icon-wrap" style="color:#61dafb"><i class="fab fa-react"></i></div>
-            <div>
-              <div class="skill-name">React JS</div>
-              <div class="skill-percent">40%</div>
+            <div class="skill-bar-track" aria-hidden="true">
+              <div class="skill-bar-fill" data-width="85"></div>
             </div>
           </div>
-          <div class="skill-bar-track">
-            <div class="skill-bar-fill" data-width="70"></div>
-          </div>
-        </div>
 
-        <div class="skill-card active" data-category="frontend">
-          <div class="skill-card-top">
-            <div class="skill-icon-wrap" style="color:#38bdf8"><i class="fas fa-wind"></i></div>
-            <div>
-              <div class="skill-name">Tailwind CSS</div>
-              <div class="skill-percent">80%</div>
-            </div>
-          </div>
-          <div class="skill-bar-track">
-            <div class="skill-bar-fill" data-width="80"></div>
-          </div>
-        </div>
-
-        <div class="skill-card active" data-category="frontend">
-          <div class="skill-card-top">
-            <div class="skill-icon-wrap" style="color:#7952b3"><i class="fab fa-bootstrap"></i></div>
-            <div>
-              <div class="skill-name">Bootstrap</div>
-              <div class="skill-percent">85%</div>
-            </div>
-          </div>
-          <div class="skill-bar-track">
-            <div class="skill-bar-fill" data-width="85"></div>
-          </div>
-        </div>
-
-<<<<<<< HEAD
-        <div class="skill-card active" data-category="frontend">
-          <div class="skill-card-top">
-            <div class="skill-icon-wrap" style="color:#000000"><i class="fas fa-n"></i></div>
-            <div>
-              <div class="skill-name">Next.js</div>
+          <div class="skill-card active" data-category="frontend">
+            <div class="skill-card-top">
+              <div class="skill-icon-wrap" style="--icon-color:#38bdf8"><i class="fab fa-react" aria-hidden="true"></i>
+              </div>
+              <div class="skill-meta">
+                <div class="skill-name">React JS</div>
+                <div class="skill-level">Intermediate</div>
+              </div>
               <div class="skill-percent">70%</div>
             </div>
+            <div class="skill-bar-track" aria-hidden="true">
+              <div class="skill-bar-fill" data-width="70"></div>
+            </div>
           </div>
-          <div class="skill-bar-track">
-            <div class="skill-bar-fill" data-width="70"></div>
-          </div>
-        </div>
 
-=======
->>>>>>> 51adaa254985e4533926d5fc2f8357313cf399a7
-        <!-- Backend Skills -->
-        <div class="skill-card" data-category="backend">
-          <div class="skill-card-top">
-            <div class="skill-icon-wrap" style="color:#3572A5"><i class="fab fa-python"></i></div>
-            <div>
-              <div class="skill-name">Python</div>
+          <div class="skill-card active" data-category="frontend">
+            <div class="skill-card-top">
+              <div class="skill-icon-wrap" style="--icon-color:#06b6d4"><i class="fas fa-wind" aria-hidden="true"></i>
+              </div>
+              <div class="skill-meta">
+                <div class="skill-name">Tailwind CSS</div>
+                <div class="skill-level">Advanced</div>
+              </div>
+              <div class="skill-percent">80%</div>
+            </div>
+            <div class="skill-bar-track" aria-hidden="true">
+              <div class="skill-bar-fill" data-width="80"></div>
+            </div>
+          </div>
+
+          <div class="skill-card active" data-category="frontend">
+            <div class="skill-card-top">
+              <div class="skill-icon-wrap" style="--icon-color:#8b5cf6"><i class="fab fa-bootstrap"
+                  aria-hidden="true"></i></div>
+              <div class="skill-meta">
+                <div class="skill-name">Bootstrap</div>
+                <div class="skill-level">Advanced</div>
+              </div>
+              <div class="skill-percent">85%</div>
+            </div>
+            <div class="skill-bar-track" aria-hidden="true">
+              <div class="skill-bar-fill" data-width="85"></div>
+            </div>
+          </div>
+
+          <div class="skill-card active" data-category="frontend">
+            <div class="skill-card-top">
+              <div class="skill-icon-wrap" style="--icon-color:#94a3b8"><i class="fas fa-layer-group"
+                  aria-hidden="true"></i></div>
+              <div class="skill-meta">
+                <div class="skill-name">Next.js</div>
+                <div class="skill-level">Intermediate</div>
+              </div>
+              <div class="skill-percent">70%</div>
+            </div>
+            <div class="skill-bar-track" aria-hidden="true">
+              <div class="skill-bar-fill" data-width="70"></div>
+            </div>
+          </div>
+
+          <!-- Backend Skills -->
+          <div class="skill-card" data-category="backend">
+            <div class="skill-card-top">
+              <div class="skill-icon-wrap" style="--icon-color:#3b82f6"><i class="fab fa-python" aria-hidden="true"></i>
+              </div>
+              <div class="skill-meta">
+                <div class="skill-name">Python</div>
+                <div class="skill-level">Expert</div>
+              </div>
               <div class="skill-percent">90%</div>
             </div>
+            <div class="skill-bar-track" aria-hidden="true">
+              <div class="skill-bar-fill" data-width="90"></div>
+            </div>
           </div>
-          <div class="skill-bar-track">
-            <div class="skill-bar-fill" data-width="90"></div>
-          </div>
-        </div>
 
-        <div class="skill-card" data-category="backend">
-          <div class="skill-card-top">
-            <div class="skill-icon-wrap" style="color:#ff0000"><i class="fas fa-flask"></i></div>
-            <div>
-              <div class="skill-name">Flask</div>
+          <div class="skill-card" data-category="backend">
+            <div class="skill-card-top">
+              <div class="skill-icon-wrap" style="--icon-color:#f43f5e"><i class="fas fa-flask" aria-hidden="true"></i>
+              </div>
+              <div class="skill-meta">
+                <div class="skill-name">Flask</div>
+                <div class="skill-level">Advanced</div>
+              </div>
               <div class="skill-percent">85%</div>
             </div>
-          </div>
-          <div class="skill-bar-track">
-            <div class="skill-bar-fill" data-width="85"></div>
-          </div>
-        </div>
-
-        <div class="skill-card" data-category="backend">
-          <div class="skill-card-top">
-            <div class="skill-icon-wrap" style="color:#68a063"><i class="fab fa-node-js"></i></div>
-            <div>
-              <div class="skill-name">Node.js</div>
-              <div class="skill-percent">50%</div>
+            <div class="skill-bar-track" aria-hidden="true">
+              <div class="skill-bar-fill" data-width="85"></div>
             </div>
           </div>
-          <div class="skill-bar-track">
-            <div class="skill-bar-fill" data-width="65"></div>
-          </div>
-        </div>
 
-        <div class="skill-card" data-category="backend">
-          <div class="skill-card-top">
-            <div class="skill-icon-wrap" style="color:#6c63ff"><i class="fas fa-plug"></i></div>
-            <div>
-              <div class="skill-name">REST APIs</div>
+          <div class="skill-card" data-category="backend">
+            <div class="skill-card-top">
+              <div class="skill-icon-wrap" style="--icon-color:#22c55e"><i class="fab fa-node-js"
+                  aria-hidden="true"></i></div>
+              <div class="skill-meta">
+                <div class="skill-name">Node.js</div>
+                <div class="skill-level">Intermediate</div>
+              </div>
+              <div class="skill-percent">65%</div>
+            </div>
+            <div class="skill-bar-track" aria-hidden="true">
+              <div class="skill-bar-fill" data-width="65"></div>
+            </div>
+          </div>
+
+          <div class="skill-card" data-category="backend">
+            <div class="skill-card-top">
+              <div class="skill-icon-wrap" style="--icon-color:#6366f1"><i class="fas fa-plug" aria-hidden="true"></i>
+              </div>
+              <div class="skill-meta">
+                <div class="skill-name">REST APIs</div>
+                <div class="skill-level">Advanced</div>
+              </div>
               <div class="skill-percent">80%</div>
             </div>
-          </div>
-          <div class="skill-bar-track">
-            <div class="skill-bar-fill" data-width="80"></div>
-          </div>
-        </div>
-
-        <!-- Database Skills -->
-        <div class="skill-card" data-category="database">
-          <div class="skill-card-top">
-            <div class="skill-icon-wrap" style="color:#4479a1"><i class="fas fa-database"></i></div>
-            <div>
-              <div class="skill-name">MySQL</div>
-              <div class="skill-percent">50%</div>
+            <div class="skill-bar-track" aria-hidden="true">
+              <div class="skill-bar-fill" data-width="80"></div>
             </div>
           </div>
-          <div class="skill-bar-track">
-            <div class="skill-bar-fill" data-width="80"></div>
-          </div>
-        </div>
 
-        <div class="skill-card" data-category="database">
-          <div class="skill-card-top">
-            <div class="skill-icon-wrap" style="color:#47a248"><i class="fas fa-leaf"></i></div>
-            <div>
-              <div class="skill-name">MongoDB</div>
+          <!-- Database Skills -->
+          <div class="skill-card" data-category="database">
+            <div class="skill-card-top">
+              <div class="skill-icon-wrap" style="--icon-color:#22c55e"><i class="fas fa-leaf" aria-hidden="true"></i>
+              </div>
+              <div class="skill-meta">
+                <div class="skill-name">MongoDB</div>
+                <div class="skill-level">Advanced</div>
+              </div>
+              <div class="skill-percent">75%</div>
+            </div>
+            <div class="skill-bar-track" aria-hidden="true">
+              <div class="skill-bar-fill" data-width="75"></div>
+            </div>
+          </div>
+
+          <div class="skill-card" data-category="database">
+            <div class="skill-card-top">
+              <div class="skill-icon-wrap" style="--icon-color:#3b82f6"><i class="fas fa-database"
+                  aria-hidden="true"></i></div>
+              <div class="skill-meta">
+                <div class="skill-name">MySQL</div>
+                <div class="skill-level">Intermediate</div>
+              </div>
+              <div class="skill-percent">60%</div>
+            </div>
+            <div class="skill-bar-track" aria-hidden="true">
+              <div class="skill-bar-fill" data-width="60"></div>
+            </div>
+          </div>
+
+          <div class="skill-card" data-category="database">
+            <div class="skill-card-top">
+              <div class="skill-icon-wrap" style="--icon-color:#60a5fa"><i class="fas fa-server" aria-hidden="true"></i>
+              </div>
+              <div class="skill-meta">
+                <div class="skill-name">PostgreSQL</div>
+                <div class="skill-level">Beginner</div>
+              </div>
+              <div class="skill-percent">50%</div>
+            </div>
+            <div class="skill-bar-track" aria-hidden="true">
+              <div class="skill-bar-fill" data-width="50"></div>
+            </div>
+          </div>
+
+          <!-- Tools Skills -->
+          <div class="skill-card" data-category="tools">
+            <div class="skill-card-top">
+              <div class="skill-icon-wrap" style="--icon-color:#f05032"><i class="fab fa-git-alt"
+                  aria-hidden="true"></i></div>
+              <div class="skill-meta">
+                <div class="skill-name">Git</div>
+                <div class="skill-level">Advanced</div>
+              </div>
+              <div class="skill-percent">85%</div>
+            </div>
+            <div class="skill-bar-track" aria-hidden="true">
+              <div class="skill-bar-fill" data-width="85"></div>
+            </div>
+          </div>
+
+          <div class="skill-card" data-category="tools">
+            <div class="skill-card-top">
+              <div class="skill-icon-wrap" style="--icon-color:#94a3b8"><i class="fab fa-github" aria-hidden="true"></i>
+              </div>
+              <div class="skill-meta">
+                <div class="skill-name">GitHub</div>
+                <div class="skill-level">Advanced</div>
+              </div>
+              <div class="skill-percent">85%</div>
+            </div>
+            <div class="skill-bar-track" aria-hidden="true">
+              <div class="skill-bar-fill" data-width="85"></div>
+            </div>
+          </div>
+
+          <div class="skill-card" data-category="tools">
+            <div class="skill-card-top">
+              <div class="skill-icon-wrap" style="--icon-color:#0ea5e9"><i class="fas fa-code" aria-hidden="true"></i>
+              </div>
+              <div class="skill-meta">
+                <div class="skill-name">VS Code</div>
+                <div class="skill-level">Expert</div>
+              </div>
               <div class="skill-percent">95%</div>
             </div>
-          </div>
-          <div class="skill-bar-track">
-            <div class="skill-bar-fill" data-width="75"></div>
-          </div>
-        </div>
-
-<<<<<<< HEAD
-=======
-        <div class="skill-card" data-category="database">
-          <div class="skill-card-top">
-            <div class="skill-icon-wrap" style="color:#336791"><i class="fas fa-server"></i></div>
-            <div>
-              <div class="skill-name">PostgreSQL</div>
-              <div class="skill-percent">50%</div>
+            <div class="skill-bar-track" aria-hidden="true">
+              <div class="skill-bar-fill" data-width="95"></div>
             </div>
           </div>
-          <div class="skill-bar-track">
-            <div class="skill-bar-fill" data-width="65"></div>
-          </div>
-        </div>
 
->>>>>>> 51adaa254985e4533926d5fc2f8357313cf399a7
-        <!-- Tools Skills -->
-        <div class="skill-card" data-category="tools">
-          <div class="skill-card-top">
-            <div class="skill-icon-wrap" style="color:#f05032"><i class="fab fa-git-alt"></i></div>
-            <div>
-              <div class="skill-name">Git</div>
-              <div class="skill-percent">85%</div>
-            </div>
-          </div>
-          <div class="skill-bar-track">
-            <div class="skill-bar-fill" data-width="85"></div>
-          </div>
-        </div>
-
-        <div class="skill-card" data-category="tools">
-          <div class="skill-card-top">
-            <div class="skill-icon-wrap" style="color:#333"><i class="fab fa-github"></i></div>
-            <div>
-              <div class="skill-name">GitHub</div>
-              <div class="skill-percent">85%</div>
-            </div>
-          </div>
-          <div class="skill-bar-track">
-            <div class="skill-bar-fill" data-width="85"></div>
-          </div>
-        </div>
-
-        <div class="skill-card" data-category="tools">
-          <div class="skill-card-top">
-            <div class="skill-icon-wrap" style="color:#007acc"><i class="fas fa-code"></i></div>
-            <div>
-              <div class="skill-name">VS Code</div>
-              <div class="skill-percent">95%</div>
-            </div>
-          </div>
-          <div class="skill-bar-track">
-<<<<<<< HEAD
-            <div class="skill-bar-fill" data-width="80"></div>
-          </div>
-        </div>
-
-        <div class="skill-card" data-category="tools">
-          <div class="skill-card-top">
-            <div class="skill-icon-wrap" style="color:#46E3B7"><i class="fas fa-cloud-upload-alt"></i></div>
-            <div>
-              <div class="skill-name">Render</div>
+          <div class="skill-card" data-category="tools">
+            <div class="skill-card-top">
+              <div class="skill-icon-wrap" style="--icon-color:#10b981"><i class="fas fa-cloud-upload-alt"
+                  aria-hidden="true"></i></div>
+              <div class="skill-meta">
+                <div class="skill-name">Render</div>
+                <div class="skill-level">Advanced</div>
+              </div>
               <div class="skill-percent">80%</div>
             </div>
+            <div class="skill-bar-track" aria-hidden="true">
+              <div class="skill-bar-fill" data-width="80"></div>
+            </div>
           </div>
-          <div class="skill-bar-track">
-            <div class="skill-bar-fill" data-width="80"></div>
-          </div>
-        </div>
 
-        <div class="skill-card" data-category="tools">
-          <div class="skill-card-top">
-            <div class="skill-icon-wrap" style="color:#000000"><i class="fas fa-bolt"></i></div>
-            <div>
-              <div class="skill-name">Vercel</div>
+          <div class="skill-card" data-category="tools">
+            <div class="skill-card-top">
+              <div class="skill-icon-wrap" style="--icon-color:#94a3b8"><i class="fas fa-bolt" aria-hidden="true"></i>
+              </div>
+              <div class="skill-meta">
+                <div class="skill-name">Vercel</div>
+                <div class="skill-level">Advanced</div>
+              </div>
               <div class="skill-percent">80%</div>
             </div>
-          </div>
-          <div class="skill-bar-track">
-            <div class="skill-bar-fill" data-width="80"></div>
-          </div>
-        </div>
-
-      </div>
-=======
-            <div class="skill-bar-fill" data-width="95"></div>
-          </div>
-        </div>
-
-
-      </div>
-      <div class="skill-bar-track">
-        <div class="skill-bar-fill" data-width="80"></div>
-      </div>
-    </div>
->>>>>>> 51adaa254985e4533926d5fc2f8357313cf399a7
-    </div>
-    </div>
-  </section>
-
-  <!-- ====== PROJECTS ====== -->
-  <section id="projects" class="section">
-    <div class="container">
-      <div class="section-header reveal">
-        <span class="section-tag">What I've built</span>
-        <h2 class="section-title">Featured <span class="gradient-text">Projects</span></h2>
-      </div>
-
-      <div class="projects-filter reveal">
-        <button class="filter-btn active" data-filter="all" id="filterAll">All</button>
-        <button class="filter-btn" data-filter="web" id="filterWeb">Web App</button>
-        <button class="filter-btn" data-filter="python" id="filterPython">Python</button>
-        <button class="filter-btn" data-filter="fullstack" id="filterFullstack">Full Stack</button>
-      </div>
-
-      <div class="projects-grid" id="projectsGrid">
-
-<<<<<<< HEAD
-        <!-- SUG-Exam Portal — POSITION #1 -->
-        <div class="project-card reveal" data-filter="fullstack python web">
-          <div class="project-img-wrap sug-exam-thumb">
-            <div class="sug-exam-thumb-inner">
-              <div class="sug-thumb-icon"><i class="fas fa-graduation-cap"></i></div>
-              <div class="sug-thumb-title">SUG-Exam Portal</div>
-              <div class="sug-thumb-sub">Online Examination Platform</div>
-            </div>
-            <div class="project-img-overlay"></div>
-            <span class="project-category-badge">Full Stack</span>
-            <span class="project-live-badge"><span class="live-dot"></span>Production</span>
-          </div>
-          <div class="project-body">
-            <h3 class="project-title">SUG-Exam Portal <span class="prod-badge">Production</span></h3>
-            <p class="project-desc">A production-level online examination management platform that streamlines the examination process. Provides a digital environment for students to access examinations and manage examination-related activities.</p>
-            <div class="project-tags">
-              <span class="tag">Python</span>
-              <span class="tag">Flask</span>
-              <span class="tag">MongoDB Atlas</span>
-              <span class="tag">Flask-SocketIO</span>
-              <span class="tag">JavaScript</span>
-              <span class="tag">HTML5</span>
-              <span class="tag">CSS3</span>
-              <span class="tag">APScheduler</span>
-            </div>
-            <div class="project-links">
-              <a href="https://sugexam.live" target="_blank" rel="noopener"
-                class="btn btn-primary btn-sm" id="sugExamLiveBtn">
-                <i class="fas fa-external-link-alt"></i> Live Demo
-              </a>
+            <div class="skill-bar-track" aria-hidden="true">
+              <div class="skill-bar-fill" data-width="80"></div>
             </div>
           </div>
         </div>
-
-=======
->>>>>>> 51adaa254985e4533926d5fc2f8357313cf399a7
-        <div class="project-card reveal" data-filter="fullstack python web">
-          <div class="project-img-wrap">
-            <img src="feedback.jpg" alt="Student Feedback System" loading="lazy" />
-            <div class="project-img-overlay"></div>
-            <span class="project-category-badge">Full Stack</span>
-          </div>
-          <div class="project-body">
-            <h3 class="project-title">Student Feedback System</h3>
-            <p class="project-desc">A complete web application for collecting, managing and analyzing student feedback
-              with admin dashboard, faculty management and analytics.</p>
-            <div class="project-tags">
-              <span class="tag">Python</span>
-              <span class="tag">Flask</span>
-              <span class="tag">MongoDB</span>
-              <span class="tag">CSS</span>
-              <span class="tag">HTML</span>
-            </div>
-            <div class="project-links">
-<<<<<<< HEAD
-              <a href="https://sugexam.live" target="_blank" rel="noopener"
-=======
-              <a href="https://feedback-system-vwvq.onrender.com" target="_blank" rel="noopener"
->>>>>>> 51adaa254985e4533926d5fc2f8357313cf399a7
-                class="btn btn-primary btn-sm" id="feedbackLiveBtn">
-                <i class="fas fa-external-link-alt"></i> Live Demo
-              </a>
-              <a href="https://github.com/koushindra12" target="_blank" rel="noopener" class="btn btn-ghost btn-sm"
-                id="feedbackGitBtn">
-                <i class="fab fa-github"></i> GitHub
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <div class="project-card reveal" style="transition-delay:.1s" data-filter="web">
-          <div class="project-img-wrap">
-            <img src="https://images.unsplash.com/photo-1547658719-da2b51169166?w=800&q=80" alt="Portfolio Website"
-              loading="lazy" />
-            <div class="project-img-overlay"></div>
-            <span class="project-category-badge">Web App</span>
-          </div>
-          <div class="project-body">
-            <h3 class="project-title">Portfolio Website</h3>
-            <p class="project-desc">A fully responsive personal developer portfolio with glassmorphism design, smooth
-              animations, dark/light mode and mobile-first approach.</p>
-            <div class="project-tags">
-              <span class="tag">HTML</span>
-              <span class="tag">CSS</span>
-              <span class="tag">JavaScript</span>
-            </div>
-            <div class="project-links">
-              <a href="https://portfilo-pgwq.onrender.com" class="btn btn-primary btn-sm" id="portfolioLiveBtn">
-                <i class="fas fa-external-link-alt"></i> Live Demo
-              </a>
-              <a href="https://github.com/koushindra12" target="_blank" rel="noopener" class="btn btn-ghost btn-sm"
-                id="portfolioGitBtn">
-                <i class="fab fa-github"></i> GitHub
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <div class="project-card reveal" style="transition-delay:.2s" data-filter="web fullstack">
-          <div class="project-img-wrap">
-            <img src="hospital.jpg" alt="Queue Management System"
-              loading="lazy" />
-            <div class="project-img-overlay"></div>
-            <span class="project-category-badge">Full Stack</span>
-          </div>
-          <div class="project-body">
-            <h3 class="project-title">Queue Management System</h3>
-            <p class="project-desc">A smart queue management system that reduces patient waiting time and improves
-               appointment scheduling through real-time queue tracking and automated token management.</p>
-            <div class="project-tags">
-              <span class="tag">HTML</span>
-              <span class="tag">CSS</span>
-              <span class="tag">JavaScript</span>
-              <span class="tag">Flask </span>
-              <span class="tag">MongoDB</span>
-              <span class="tag">Socket.IO</span>
-            </div>
-            <div class="project-links">
-              <a href="https://mediqueue-ir8r.onrender.com/" class="btn btn-primary btn-sm" id="QueueLiveBtn">
-                <i class="fas fa-external-link-alt"></i> Live Demo
-              </a>
-              <a href="https://github.com/koushindra12" target="_blank" rel="noopener" class="btn btn-ghost btn-sm"
-                id="QueueGitBtn">
-                <i class="fab fa-github"></i> GitHub
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <!-- <div class="project-card reveal" style="transition-delay:.3s" data-filter="web python">
-          <div class="project-img-wrap">
-            <img src="https://images.unsplash.com/photo-1611746872915-64382b5c76da?w=800&q=80" alt="AI Chat Application"
-              loading="lazy" />
-            <div class="project-img-overlay"></div>
-            <span class="project-category-badge">Python</span>
-          </div>
-          <div class="project-body">
-            <h3 class="project-title">AI Chat Application</h3>
-            <p class="project-desc">A real-time chat application with AI integration powered by Python. Supports
-              multiple rooms and intelligent auto-responses.</p>
-            <div class="project-tags">
-              <span class="tag">Python</span>
-              <span class="tag">Flask</span>
-              <span class="tag">Socket.IO</span>
-              <span class="tag">OpenAI</span>
-            </div>
-            <div class="project-links">
-              <a href="#" class="btn btn-primary btn-sm" id="aiChatLiveBtn">
-                <i class="fas fa-external-link-alt"></i> Live Demo
-              </a>
-              <a href="https://github.com/koushindra12" target="_blank" rel="noopener" class="btn btn-ghost btn-sm"
-                id="aiChatGitBtn">
-                <i class="fab fa-github"></i> GitHub
-              </a> -->
-            </div>
-          </div>
-        </div>
-
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ====== CERTIFICATES ====== -->
-  <section id="certificates" class="section section-alt">
-    <div class="container">
-      <div class="section-header reveal">
-        <span class="section-tag">Credentials</span>
-        <h2 class="section-title">My <span class="gradient-text">Certificates</span></h2>
-      </div>
-
-      <div class="certs-grid">
-        <div class="cert-card reveal">
-          <div class="cert-img-wrap">
-            <i class="fas fa-award"></i>
-          </div>
-          <div class="cert-body">
-            <div class="cert-title">Codec Technologies</div>
-            <div class="cert-issuer">Certification of Completion</div>
-            <div class="cert-date">2026</div>
-          </div>
+    <!-- ====== PROJECTS ====== -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">What I've built</span>
+          <h2 class="section-title">Featured <span class="gradient-text">Projects</span></h2>
+          <p class="section-subtitle">Real-world applications shipped to production.</p>
         </div>
 
-        <div class="cert-card reveal" style="transition-delay:.1s">
-          <div class="cert-img-wrap">
-            <i class="fas fa-certificate"></i>
-          </div>
-          <div class="cert-body">
-            <div class="cert-title
-
-       
-          </div>
-          <div class="cert-body">
-            <div class="cert-title"> Participate Queue Cure'26</div>
-            <div class="cert-issuer">Wooble</div>
-            <div class="cert-date">2026</div>
-          </div>
+        <div class="projects-filter reveal" role="group" aria-label="Filter projects">
+          <button type="button" class="filter-btn active" data-filter="all" id="filterAll">All</button>
+          <button type="button" class="filter-btn" data-filter="web" id="filterWeb">Web App</button>
+          <button type="button" class="filter-btn" data-filter="python" id="filterPython">Python</button>
+          <button type="button" class="filter-btn" data-filter="fullstack" id="filterFullstack">Full Stack</button>
         </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- ====== EDUCATION & EXPERIENCE ====== -->
-  <section id="education" class="section">
-    <div class="container">
-      <div class="section-header reveal">
-        <span class="section-tag">My Journey</span>
-        <h2 class="section-title">Education &amp; <span class="gradient-text">Experience</span></h2>
-      </div>
+        <div class="projects-grid" id="projectsGrid">
 
-      <div class="timeline-grid">
-        <!-- Education -->
-        <div class="reveal-left">
-          <h3 class="timeline-col-title"><i class="fas fa-graduation-cap"></i> Education</h3>
-          <div class="timeline">
-            <div class="timeline-item">
-              <div class="timeline-dot"></div>
-              <div class="timeline-card">
-                <span class="timeline-badge">2023 – 2027</span>
-                <h4>B.Tech — Computer Science &amp; Engineering</h4>
-                <p class="timeline-org">Shobhit University, Gangoh</p>
-                <ul class="timeline-details">
-                  <li>Specialized in Web Development &amp; Data Structures</li>
-<<<<<<< HEAD
-                  <li>CGPA: 6.1 / 10</li>
-=======
-                  <li>CGPA: 6.5 / 10</li>
->>>>>>> 51adaa254985e4533926d5fc2f8357313cf399a7
-                  <li>Active member of Coding Club</li>
-                </ul>
+          <!-- 1. SUG-Exam Portal -->
+          <article class="project-card reveal" data-filter="fullstack python web">
+            <div class="project-img-wrap project-thumb-exam">
+              <div class="ui-preview ui-preview-exam" aria-hidden="true">
+                <div class="ui-bar">
+                  <span class="ui-dots"><i></i><i></i><i></i></span>
+                  <span class="ui-url">sugexam.live</span>
+                </div>
+                <div class="ui-body">
+                  <div class="ui-sidebar">
+                    <span class="ui-nav-pill active"></span>
+                    <span class="ui-nav-pill"></span>
+                    <span class="ui-nav-pill"></span>
+                  </div>
+                  <div class="ui-main">
+                    <div class="ui-hero-box">
+                      <i class="fas fa-graduation-cap"></i>
+                      <div>
+                        <strong>SUG-Exam Portal</strong>
+                        <small>Online Examination Suite</small>
+                      </div>
+                    </div>
+                    <div class="ui-metrics">
+                      <span></span><span></span><span></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <span class="project-category-badge">Full Stack</span>
+              <span class="project-status-badge production">
+                <span class="status-dot" aria-hidden="true"></span>Production
+              </span>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title">SUG-Exam Portal</h3>
+              <p class="project-desc">A production-level online examination management platform that streamlines the
+                examination process. Provides a digital environment for students to access examinations and manage
+                examination-related activities with real-time features.</p>
+              <div class="project-tags">
+                <span class="tag">Python</span>
+                <span class="tag">Flask</span>
+                <span class="tag">MongoDB Atlas</span>
+                <span class="tag">Flask-SocketIO</span>
+                <span class="tag">JavaScript</span>
+                <span class="tag">APScheduler</span>
+              </div>
+              <div class="project-links">
+                <a href="https://sugexam.live" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm"
+                  id="sugExamLiveBtn">
+                  <i class="fas fa-external-link-alt" aria-hidden="true"></i>
+                  <span>Live Demo</span>
+                </a>
               </div>
             </div>
-            <div class="timeline-item">
-              <div class="timeline-dot"></div>
-              <div class="timeline-card">
-                <span class="timeline-badge">2020 – 2022</span>
-                <h4>Intermediate (12th) — PCM</h4>
-                <p class="timeline-org">Kisan Sewek Inter College, Nanauta</p>
-                <ul class="timeline-details">
-                  <li>Physics, Chemistry, Mathematics</li>
-                  <li>Percentage: 53%+</li>
-                </ul>
+          </article>
+
+          <!-- 2. LLM Cost Optimizer -->
+          <article class="project-card reveal" data-filter="fullstack web">
+            <div class="project-img-wrap project-thumb-exam">
+              <div class="ui-preview" aria-hidden="true">
+                <div class="ui-bar">
+                  <span class="ui-dots"><i></i><i></i><i></i></span>
+                  <span class="ui-url">llm-cost-optimizer.vercel.app</span>
+                </div>
+                <div class="ui-body">
+                  <div class="ui-sidebar">
+                    <span class="ui-nav-pill active"></span>
+                    <span class="ui-nav-pill"></span>
+                    <span class="ui-nav-pill"></span>
+                  </div>
+                  <div class="ui-main">
+                    <div class="ui-hero-box">
+                      <i class="fas fa-chart-line"></i>
+                      <div>
+                        <strong>LLM Cost Optimizer</strong>
+                        <small>AI-Powered FinOps Analytics</small>
+                      </div>
+                    </div>
+                    <div class="ui-metrics">
+                      <span></span><span></span><span></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <span class="project-category-badge">Full Stack</span>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title">LLM Cost Optimizer</h3>
+              <p class="project-desc">An AI-powered FinOps analytics platform helping engineering teams and developers
+                analyze, monitor, and optimize LLM API expenses through deterministic financial calculations and
+                AI-assisted workload extraction.</p>
+              <ul class="project-features" aria-label="LLM Cost Optimizer key features">
+                <li>Multi-Provider Pricing (OpenAI, Anthropic, Gemini, Mistral, DeepSeek, Groq)</li>
+                <li>Gemini AI Workload Analyzer &amp; Cost Analysis Engine</li>
+                <li>Model Optimization, Prompt Caching, Batch Processing &amp; Smart Routing</li>
+                <li>Cost Breakdowns, Optimization Insights &amp; Shareable Reports</li>
+              </ul>
+              <div class="project-tags">
+                <span class="tag">Next.js</span>
+                <span class="tag">TypeScript</span>
+                <span class="tag">Tailwind CSS</span>
+                <span class="tag">shadcn/ui</span>
+                <span class="tag">Recharts</span>
+                <span class="tag">Supabase</span>
+                <span class="tag">Google Gemini API</span>
+                <span class="tag">Resend</span>
+              </div>
+              <div class="project-links">
+                <a href="https://llm-cost-optimizer-eight-ecru.vercel.app/" target="_blank" rel="noopener noreferrer"
+                  class="btn btn-primary btn-sm" id="llmOptimizerLiveBtn">
+                  <i class="fas fa-external-link-alt" aria-hidden="true"></i>
+                  <span>Live Demo</span>
+                </a>
+                <a href="https://github.com/Koushindra12/Llm-cost-optimizer" target="_blank" rel="noopener noreferrer"
+                  class="btn btn-ghost btn-sm" id="llmOptimizerGitBtn">
+                  <i class="fab fa-github" aria-hidden="true"></i>
+                  <span>GitHub</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2. Student Feedback System -->
+          <article class="project-card reveal" data-filter="fullstack python web">
+            <div class="project-img-wrap">
+              <img src="feedback.jpg" alt="Student Feedback System interface screenshot" loading="lazy" width="600"
+                height="340" />
+              <div class="project-img-overlay" aria-hidden="true"></div>
+              <span class="project-category-badge">Full Stack</span>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title">Student Feedback System</h3>
+              <p class="project-desc">A complete web application for collecting, managing and analyzing student feedback
+                with admin dashboard, faculty management and real-time analytics.</p>
+              <div class="project-tags">
+                <span class="tag">Python</span>
+                <span class="tag">Flask</span>
+                <span class="tag">MongoDB</span>
+                <span class="tag">JavaScript</span>
+                <span class="tag">CSS3</span>
+              </div>
+              <div class="project-links">
+                <a href="https://feedback-system-vwvq.onrender.com" target="_blank" rel="noopener noreferrer"
+                  class="btn btn-primary btn-sm" id="feedbackLiveBtn">
+                  <i class="fas fa-external-link-alt" aria-hidden="true"></i>
+                  <span>Live Demo</span>
+                </a>
+                <a href="https://github.com/koushindra12" target="_blank" rel="noopener noreferrer"
+                  class="btn btn-ghost btn-sm" id="feedbackGitBtn">
+                  <i class="fab fa-github" aria-hidden="true"></i>
+                  <span>GitHub</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3. Portfolio Website -->
+          <article class="project-card reveal" data-filter="web">
+            <div class="project-img-wrap project-thumb-portfolio">
+              <div class="ui-preview ui-preview-portfolio" aria-hidden="true">
+                <div class="ui-bar">
+                  <span class="ui-dots"><i></i><i></i><i></i></span>
+                  <span class="ui-url">koushindra.dev</span>
+                </div>
+                <div class="ui-body ui-body-center">
+                  <div class="ui-hero-pill">&lt;KK /&gt;</div>
+                  <div class="ui-title-bar"></div>
+                  <div class="ui-sub-bar"></div>
+                  <div class="ui-cta-row">
+                    <span></span><span></span>
+                  </div>
+                </div>
+              </div>
+              <span class="project-category-badge">Web App</span>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title">Portfolio Website</h3>
+              <p class="project-desc">A fully responsive personal developer portfolio with premium glassmorphism design,
+                smooth animations, dark/light mode, and mobile-first approach. Built for performance and accessibility.
+              </p>
+              <div class="project-tags">
+                <span class="tag">HTML5</span>
+                <span class="tag">CSS3</span>
+                <span class="tag">JavaScript</span>
+              </div>
+              <div class="project-links">
+                <a href="https://portfilo-pgwq.onrender.com" target="_blank" rel="noopener noreferrer"
+                  class="btn btn-primary btn-sm" id="portfolioLiveBtn">
+                  <i class="fas fa-external-link-alt" aria-hidden="true"></i>
+                  <span>Live Demo</span>
+                </a>
+                <a href="https://github.com/koushindra12" target="_blank" rel="noopener noreferrer"
+                  class="btn btn-ghost btn-sm" id="portfolioGitBtn">
+                  <i class="fab fa-github" aria-hidden="true"></i>
+                  <span>GitHub</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 4. Queue Management System -->
+          <article class="project-card reveal" data-filter="web fullstack">
+            <div class="project-img-wrap">
+              <img src="hospital.jpg" alt="Queue Management System interface screenshot" loading="lazy" width="600"
+                height="340" />
+              <div class="project-img-overlay" aria-hidden="true"></div>
+              <span class="project-category-badge">Full Stack</span>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title">Queue Management System</h3>
+              <p class="project-desc">A smart queue management system that reduces patient waiting time and improves
+                appointment scheduling through real-time queue tracking and automated token management.</p>
+              <div class="project-tags">
+                <span class="tag">Flask</span>
+                <span class="tag">MongoDB</span>
+                <span class="tag">Socket.IO</span>
+                <span class="tag">JavaScript</span>
+              </div>
+              <div class="project-links">
+                <a href="https://mediqueue-ir8r.onrender.com/" target="_blank" rel="noopener noreferrer"
+                  class="btn btn-primary btn-sm" id="QueueLiveBtn">
+                  <i class="fas fa-external-link-alt" aria-hidden="true"></i>
+                  <span>Live Demo</span>
+                </a>
+                <a href="https://github.com/koushindra12" target="_blank" rel="noopener noreferrer"
+                  class="btn btn-ghost btn-sm" id="QueueGitBtn">
+                  <i class="fab fa-github" aria-hidden="true"></i>
+                  <span>GitHub</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== CERTIFICATES ====== -->
+    <section id="certificates" class="section section-alt">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">Credentials</span>
+          <h2 class="section-title">My <span class="gradient-text">Certificates</span></h2>
+          <p class="section-subtitle">Professional certifications validating my expertise.</p>
+        </div>
+
+        <div class="certs-grid">
+          <div class="cert-card reveal">
+            <div class="cert-icon-wrap" aria-hidden="true">
+              <i class="fas fa-award"></i>
+            </div>
+            <div class="cert-body">
+              <div class="cert-title">Codec Technologies</div>
+              <div class="cert-issuer">Full Stack Web Development</div>
+              <div class="cert-date"><i class="fas fa-calendar-alt" aria-hidden="true"></i> 2026</div>
+            </div>
+            <span class="cert-badge">Certified</span>
+          </div>
+
+          <div class="cert-card reveal" style="transition-delay:.08s">
+            <div class="cert-icon-wrap" aria-hidden="true">
+              <i class="fas fa-certificate"></i>
+            </div>
+            <div class="cert-body">
+              <div class="cert-title">ElevanceSkills Pvt. Ltd.</div>
+              <div class="cert-issuer">Full Stack Developer Intern</div>
+              <div class="cert-date"><i class="fas fa-calendar-alt" aria-hidden="true"></i> 2026</div>
+            </div>
+            <span class="cert-badge">Certified</span>
+          </div>
+
+          <div class="cert-card reveal" style="transition-delay:.16s">
+            <div class="cert-icon-wrap" aria-hidden="true">
+              <i class="fas fa-trophy"></i>
+            </div>
+            <div class="cert-body">
+              <div class="cert-title">Participate Queue Cure'26</div>
+              <div class="cert-issuer">Wooble — Hackathon Participation</div>
+              <div class="cert-date"><i class="fas fa-calendar-alt" aria-hidden="true"></i> 2026</div>
+            </div>
+            <span class="cert-badge">Participant</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== EDUCATION & EXPERIENCE ====== -->
+    <section id="education" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">My Journey</span>
+          <h2 class="section-title">Education &amp; <span class="gradient-text">Experience</span></h2>
+          <p class="section-subtitle">The path that shaped my expertise.</p>
+        </div>
+
+        <div class="timeline-grid">
+          <!-- Education -->
+          <div class="reveal-left">
+            <h3 class="timeline-col-title"><i class="fas fa-graduation-cap" aria-hidden="true"></i> Education</h3>
+            <div class="timeline">
+              <div class="timeline-item">
+                <div class="timeline-dot current" aria-hidden="true"></div>
+                <div class="timeline-card">
+                  <span class="timeline-badge current">2023 – 2027</span>
+                  <h4>B.Tech — Computer Science &amp; Engineering</h4>
+                  <p class="timeline-org"><i class="fas fa-university" aria-hidden="true"></i> Shobhit University,
+                    Gangoh</p>
+                  <ul class="timeline-details">
+                    <li>Specialized in Web Development &amp; Data Structures</li>
+                    <li>CGPA: 6.1 / 10</li>
+                    <li>Active member of Coding Club</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="timeline-item">
+                <div class="timeline-dot" aria-hidden="true"></div>
+                <div class="timeline-card">
+                  <span class="timeline-badge">2020 – 2022</span>
+                  <h4>Intermediate (12th) — PCM</h4>
+                  <p class="timeline-org"><i class="fas fa-school" aria-hidden="true"></i> Kisan Sewek Inter College,
+                    Nanauta</p>
+                  <ul class="timeline-details">
+                    <li>Physics, Chemistry, Mathematics</li>
+                    <li>Percentage: 53%+</li>
+                  </ul>
+                </div>
               </div>
             </div>
           </div>
-        </div>
 
-        <!-- Experience -->
-        <div class="reveal-right">
-          <h3 class="timeline-col-title"><i class="fas fa-briefcase"></i> Experience</h3>
-          <div class="timeline">
-            <div class="timeline-item">
-              <div class="timeline-dot active"></div>
-              <div class="timeline-card">
-                <span class="timeline-badge current">May 2026 – Present</span>
-<<<<<<< HEAD
-                <h4>Full Stack Developer Intern</h4>
-                <p class="timeline-org">ElevanceSkills Pvt. Ltd.</p>
-                <ul class="timeline-details">
-                  <li>Built full-stack web applications using React.js, Next.js, and Node.js</li>
-                  <li>Developed and integrated RESTful APIs with MongoDB as the database</li>
-                  <li>Delivered responsive, production-ready features using JavaScript</li>
-=======
-                <h4>Frontend Developer Intern</h4>
-                <p class="timeline-org">ElevanceSkills.Pvt. Ltd.</p>
-                <ul class="timeline-details">
-                  <li>Developed responsive web interfaces using HTML, CSS, JS, React.js</li>
-                  <li>Collaborated with backend team on Next.js</li>
-                  <li>Improved UI performance by 80%</li>
->>>>>>> 51adaa254985e4533926d5fc2f8357313cf399a7
-                </ul>
+          <!-- Experience -->
+          <div class="reveal-right">
+            <h3 class="timeline-col-title"><i class="fas fa-briefcase" aria-hidden="true"></i> Experience</h3>
+            <div class="timeline">
+              <div class="timeline-item">
+                <div class="timeline-dot current" aria-hidden="true"></div>
+                <div class="timeline-card">
+                  <span class="timeline-badge current">May 2026 – Present</span>
+                  <h4>Full Stack Developer Intern</h4>
+                  <p class="timeline-org"><i class="fas fa-building" aria-hidden="true"></i> ElevanceSkills Pvt. Ltd.
+                  </p>
+                  <ul class="timeline-details">
+                    <li>Built full-stack web applications using React.js, Next.js, and Node.js</li>
+                    <li>Developed and integrated RESTful APIs with MongoDB as the database</li>
+                    <li>Delivered responsive, production-ready features using JavaScript</li>
+                  </ul>
+                </div>
               </div>
-            </div>
-            <div class="timeline-item">
-              <div class="timeline-dot"></div>
-              <div class="timeline-card">
-                <span class="timeline-badge">Jun 2026 – March 2026</span>
-                <h4>Full Stack Web Developer intern</h4>
-                <p class="timeline-org">Codec Technologies. Ltd.</p>
-                <ul class="timeline-details">
-                  <li>Built multiple  projects including e-commerce sites</li>
-                  <li>Delivered portfolio sites using modern web technologies</li>
-<<<<<<< HEAD
-=======
-                  <li>4+ project</li>
->>>>>>> 51adaa254985e4533926d5fc2f8357313cf399a7
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ====== ACHIEVEMENTS ====== -->
-  <section id="achievements" class="section section-alt">
-    <div class="container">
-      <div class="section-header reveal">
-        <span class="section-tag">Milestones</span>
-        <h2 class="section-title">Achievements &amp; <span class="gradient-text">Hackathons</span></h2>
-      </div>
-
-      <div class="achievements-timeline">
-
-        <div class="achieve-item">
-          <div class="achieve-content reveal-left">
-            <div class="achieve-icon">🏆</div>
-            <div class="achieve-title">2st Place — College Hackathon 2025</div>
-<<<<<<< HEAD
-            <div class="achieve-desc">Secured 2nd place for demonstrating strong problem-solving, technical skills, and project execution in a competitive environment among 5+ teams.</div>
-=======
-            <div class="achieve-desc">Led a team of 4 to build a real-time student feedback platform in 24 hours. Won
-              1st prize among 5+ teams.</div>
->>>>>>> 51adaa254985e4533926d5fc2f8357313cf399a7
-            <div class="achieve-date">November 2026</div>
-          </div>
-          <div class="achieve-dot-col">
-            <div class="achieve-dot"></div>
-          </div>
-          <div class="achieve-empty"></div>
-        </div>
-
-        <div class="achieve-item">
-          <div class="achieve-empty"></div>
-          <div class="achieve-dot-col">
-            <div class="achieve-dot"></div>
-          </div>
-          <div class="achieve-content reveal-right">
-            <div class="achieve-icon">🎯</div>
-            <div class="achieve-title">04 — College Level Hackathon</div>
-            <div class="achieve-desc">Secured Top 10 position in a College-level coding competition with 4
-              participants, building an AI-powered app.</div>
-            <div class="achieve-date">March 2026</div>
-          </div>
-        </div>
-
-        <div class="achieve-item">
-<<<<<<< HEAD
-=======
-          <div class="achieve-content reveal-left">
-            <div class="achieve-icon">⭐</div>
-            <div class="achieve-title">Open Source Contributor</div>
-            <div class="achieve-desc">Contributed to 3+ open source projects on GitHub with merged pull requests and
-               stars earned.</div>
-            <div class="achieve-date">2026 – Present</div>
-          </div>
-          <div class="achieve-dot-col">
-            <div class="achieve-dot"></div>
-          </div>
-          <div class="achieve-empty"></div>
-        </div>
-
-        <div class="achieve-item">
->>>>>>> 51adaa254985e4533926d5fc2f8357313cf399a7
-          <div class="achieve-empty"></div>
-          <div class="achieve-dot-col">
-            <div class="achieve-dot"></div>
-          </div>
-          <div class="achieve-content reveal-right">
-            <div class="achieve-icon">🚀</div>
-            <div class="achieve-title">Deployed Live Production App</div>
-            <div class="achieve-desc">Successfully deployed Student Feedback System as a live production application on
-              Render with 10+ active users.</div>
-            <div class="achieve-date">January 2026</div>
-          </div>
-        </div>
-
-        <div class="achieve-item">
-          <div class="achieve-content reveal-left">
-            <div class="achieve-icon">📜</div>
-            <div class="achieve-title">3 Certifications Earned</div>
-            <div class="achieve-desc">Completed 3+ professional certifications from Codec Technologies, Wooble, and ElevanceSkills
-              in Full Stack Development.</div>
-            <div class="achieve-date">2026 – Present</div>
-          </div>
-          <div class="achieve-dot-col">
-            <div class="achieve-dot"></div>
-          </div>
-          <div class="achieve-empty"></div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ====== CONTACT ====== -->
-  <section id="contact" class="section">
-    <div class="container">
-      <div class="section-header reveal">
-        <span class="section-tag">Let's talk</span>
-        <h2 class="section-title">Get In <span class="gradient-text">Touch</span></h2>
-      </div>
-
-      <div class="contact-grid">
-        <div class="reveal-left">
-          <p class="contact-intro">
-            I'm always open to discussing new opportunities, exciting projects, or just a friendly chat. Drop me a
-            message and I'll get back to you as soon as possible!
-          </p>
-
-          <div class="contact-items">
-            <a href="mailto:koushindarkumar728@gmail.com" class="contact-item" id="emailContactLink">
-              <div class="contact-item-icon"><i class="fas fa-envelope"></i></div>
-              <div>
-                <div class="contact-item-label">Email</div>
-                <div class="contact-item-value">koushindarkumar728@gmail.com</div>
-              </div>
-            </a>
-
-            <a href="https://linkedin.com/in/koushindra-kumar" target="_blank" rel="noopener" class="contact-item"
-              id="linkedinContactLink">
-              <div class="contact-item-icon"><i class="fab fa-linkedin-in"></i></div>
-              <div>
-                <div class="contact-item-label">LinkedIn</div>
-                <div class="contact-item-value">https://linkedin.com/in/koushindra-kumar</div>
-              </div>
-            </a>
-
-            <a href="https://github.com/koushindra12" target="_blank" rel="noopener" class="contact-item"
-              id="githubContactLink">
-              <div class="contact-item-icon"><i class="fab fa-github"></i></div>
-              <div>
-                <div class="contact-item-label">GitHub</div>
-                <div class="contact-item-value">github.com/koushindra12</div>
-              </div>
-            </a>
-
-            <div class="contact-item">
-              <div class="contact-item-icon"><i class="fas fa-map-marker-alt"></i></div>
-              <div>
-                <div class="contact-item-label">Location</div>
-                <div class="contact-item-value">Nanauta, Uttar Pradesh, India</div>
+              <div class="timeline-item">
+                <div class="timeline-dot" aria-hidden="true"></div>
+                <div class="timeline-card">
+                  <span class="timeline-badge">Jan 2026 – Mar 2026</span>
+                  <h4>Full Stack Web Developer Intern</h4>
+                  <p class="timeline-org"><i class="fas fa-building" aria-hidden="true"></i> Codec Technologies Ltd.</p>
+                  <ul class="timeline-details">
+                    <li>Built multiple projects including e-commerce sites</li>
+                    <li>Delivered portfolio sites using modern web technologies</li>
+                    <li>Completed 4+ projects during the internship</li>
+                  </ul>
+                </div>
               </div>
             </div>
           </div>
         </div>
+      </div>
+    </section>
 
-        <div class="reveal-right">
-          <form id="contactForm" class="contact-form">
-            <div class="form-row">
+    <!-- ====== ACHIEVEMENTS ====== -->
+    <section id="achievements" class="section section-alt">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">Milestones</span>
+          <h2 class="section-title">Achievements &amp; <span class="gradient-text">Hackathons</span></h2>
+          <p class="section-subtitle">Key milestones and competitive highlights.</p>
+        </div>
+
+        <div class="achievements-grid">
+
+          <div class="achieve-card reveal">
+            <div class="achieve-icon-wrap" aria-hidden="true">🏆</div>
+            <div class="achieve-body">
+              <div class="achieve-title">2nd Place — College Hackathon 2025</div>
+              <div class="achieve-desc">Secured 2nd place for demonstrating strong problem-solving, technical skills,
+                and
+                project execution in a competitive environment among 5+ teams.</div>
+              <div class="achieve-date"><i class="fas fa-calendar" aria-hidden="true"></i> November 2026</div>
+            </div>
+          </div>
+
+          <div class="achieve-card reveal" style="transition-delay:.08s">
+            <div class="achieve-icon-wrap" aria-hidden="true">🎯</div>
+            <div class="achieve-body">
+              <div class="achieve-title">Top 10 — College Level Hackathon</div>
+              <div class="achieve-desc">Secured Top 10 position in a College-level coding competition with 4+
+                participants, building an AI-powered application under tight time constraints.</div>
+              <div class="achieve-date"><i class="fas fa-calendar" aria-hidden="true"></i> March 2026</div>
+            </div>
+          </div>
+
+          <div class="achieve-card reveal" style="transition-delay:.16s">
+            <div class="achieve-icon-wrap" aria-hidden="true">🚀</div>
+            <div class="achieve-body">
+              <div class="achieve-title">Deployed Live Production App</div>
+              <div class="achieve-desc">Successfully deployed Student Feedback System as a live production application
+                on
+                Render with 10+ active users accessing the platform.</div>
+              <div class="achieve-date"><i class="fas fa-calendar" aria-hidden="true"></i> January 2026</div>
+            </div>
+          </div>
+
+          <div class="achieve-card reveal" style="transition-delay:.24s">
+            <div class="achieve-icon-wrap" aria-hidden="true">📜</div>
+            <div class="achieve-body">
+              <div class="achieve-title">3+ Certifications Earned</div>
+              <div class="achieve-desc">Completed 3+ professional certifications from Codec Technologies, Wooble, and
+                ElevanceSkills in Full Stack Development.</div>
+              <div class="achieve-date"><i class="fas fa-calendar" aria-hidden="true"></i> 2026 – Present</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== CONTACT ====== -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">Let's talk</span>
+          <h2 class="section-title">Get In <span class="gradient-text">Touch</span></h2>
+          <p class="section-subtitle">I'm always open to new opportunities and exciting projects.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="reveal-left">
+            <p class="contact-intro">
+              I'm always open to discussing new opportunities, exciting projects, or just a friendly chat. Drop me a
+              message and I'll get back to you as soon as possible!
+            </p>
+
+            <div class="contact-items">
+              <div class="contact-item-wrap">
+                <a href="mailto:koushindarkumar728@gmail.com" class="contact-item" id="emailContactLink">
+                  <div class="contact-item-icon" aria-hidden="true"><i class="fas fa-envelope"></i></div>
+                  <div class="contact-item-info">
+                    <div class="contact-item-label">Email</div>
+                    <div class="contact-item-value">koushindarkumar728@gmail.com</div>
+                  </div>
+                </a>
+                <button type="button" class="copy-email-btn" id="copyEmailBtn" aria-label="Copy email address"
+                  title="Copy email">
+                  <i class="far fa-copy" aria-hidden="true"></i>
+                </button>
+              </div>
+
+              <a href="https://linkedin.com/in/koushindra-kumar" target="_blank" rel="noopener noreferrer"
+                class="contact-item" id="linkedinContactLink">
+                <div class="contact-item-icon" aria-hidden="true"><i class="fab fa-linkedin-in"></i></div>
+                <div class="contact-item-info">
+                  <div class="contact-item-label">LinkedIn</div>
+                  <div class="contact-item-value">linkedin.com/in/koushindra-kumar</div>
+                </div>
+              </a>
+
+              <a href="https://github.com/koushindra12" target="_blank" rel="noopener noreferrer" class="contact-item"
+                id="githubContactLink">
+                <div class="contact-item-icon" aria-hidden="true"><i class="fab fa-github"></i></div>
+                <div class="contact-item-info">
+                  <div class="contact-item-label">GitHub</div>
+                  <div class="contact-item-value">github.com/koushindra12</div>
+                </div>
+              </a>
+
+              <div class="contact-item contact-item-static">
+                <div class="contact-item-icon" aria-hidden="true"><i class="fas fa-map-marker-alt"></i></div>
+                <div class="contact-item-info">
+                  <div class="contact-item-label">Location</div>
+                  <div class="contact-item-value">Nanauta, Uttar Pradesh, India</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="contact-availability">
+              <span class="avail-dot" aria-hidden="true"></span>
+              <span>Currently available for internships &amp; freelance projects</span>
+            </div>
+          </div>
+
+          <div class="reveal-right">
+            <form id="contactForm" class="contact-form" novalidate>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="contactName">Full Name <span class="required" aria-hidden="true">*</span></label>
+                  <input type="text" id="contactName" name="name" class="form-input" placeholder="Your full name"
+                    required autocomplete="name" aria-describedby="nameError" />
+                  <div class="form-error" id="nameError" role="alert">Please enter at least 2 characters for your name
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="contactEmail">Email Address <span class="required" aria-hidden="true">*</span></label>
+                  <input type="email" id="contactEmail" name="email" class="form-input" placeholder="name@example.com"
+                    required autocomplete="email" aria-describedby="emailError" />
+                  <div class="form-error" id="emailError" role="alert">Please enter a valid email address</div>
+                </div>
+              </div>
               <div class="form-group">
-                <label for="contactName">Full Name</label>
-                <input type="text" id="contactName" class="form-input" placeholder="Name" required />
+                <label for="contactSubject">Subject</label>
+                <input type="text" id="contactSubject" name="subject" class="form-input"
+                  placeholder="Project Inquiry / Collaboration" autocomplete="off" />
               </div>
               <div class="form-group">
-                <label for="contactEmail">Email Address</label>
-                <input type="email" id="contactEmail" class="form-input" placeholder="Name@example.com" required />
+                <label for="contactMessage">Message <span class="required" aria-hidden="true">*</span></label>
+                <textarea id="contactMessage" name="message" class="form-input form-textarea" rows="5"
+                  placeholder="Tell me about your project or opportunity..." required
+                  aria-describedby="messageError"></textarea>
+                <div class="form-error" id="messageError" role="alert">Please enter a message (at least 10 characters)
+                </div>
               </div>
-            </div>
-            <div class="form-group">
-              <label for="contactSubject">Subject</label>
-              <input type="text" id="contactSubject" class="form-input" placeholder="Project Inquiry / Collaboration" />
-            </div>
-            <div class="form-group">
-              <label for="contactMessage">Message</label>
-              <textarea id="contactMessage" class="form-input form-textarea" rows="5"
-                placeholder="Tell me about your project or opportunity..." required></textarea>
-            </div>
-            <button type="submit" class="btn btn-primary" id="submitBtn" style="width:100%;justify-content:center">
-              <i class="fas fa-paper-plane"></i> Send Message
-            </button>
-            <div class="form-success" id="formSuccess">
-              <i class="fas fa-check-circle"></i>
-              Message sent successfully! I'll get back to you soon.
-            </div>
-          </form>
+              <button type="submit" class="btn btn-primary btn-full" id="submitBtn">
+                <i class="fas fa-paper-plane" aria-hidden="true"></i>
+                <span>Send Message</span>
+              </button>
+              <div class="form-success" id="formSuccess" role="status" aria-live="polite">
+                <i class="fas fa-check-circle" aria-hidden="true"></i>
+                <span id="formSuccessText">Your email client has been opened to send your message to
+                  koushindarkumar728@gmail.com.</span>
+              </div>
+              <div class="form-error-banner" id="formErrorBanner" role="alert" aria-live="assertive">
+                <i class="fas fa-exclamation-circle" aria-hidden="true"></i>
+                <span>Please fix the highlighted fields above before sending.</span>
+              </div>
+            </form>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+
+  </main>
 
   <!-- ====== FOOTER ====== -->
-  <footer class="footer">
+  <footer class="footer" role="contentinfo">
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
           <div class="footer-logo">&lt;KK /&gt;</div>
           <p class="footer-tagline">Building digital experiences that matter.<br>One line of code at a time.</p>
           <div class="footer-socials">
-            <a href="https://github.com/koushindra12" target="_blank" rel="noopener" aria-label="GitHub"
+            <a href="https://github.com/koushindra12" target="_blank" rel="noopener noreferrer" aria-label="GitHub"
               id="footerGithub">
-              <i class="fab fa-github"></i>
+              <i class="fab fa-github" aria-hidden="true"></i>
             </a>
-            <a href="https://www.linkedin.com/in/koushindra-kumar" target="_blank" rel="noopener" aria-label="LinkedIn"
-              id="footerLinkedin">
-              <i class="fab fa-linkedin-in"></i>
+            <a href="https://www.linkedin.com/in/koushindra-kumar" target="_blank" rel="noopener noreferrer"
+              aria-label="LinkedIn" id="footerLinkedin">
+              <i class="fab fa-linkedin-in" aria-hidden="true"></i>
             </a>
             <a href="mailto:koushindarkumar728@gmail.com" aria-label="Email" id="footerEmail">
-              <i class="fas fa-envelope"></i>
+              <i class="fas fa-envelope" aria-hidden="true"></i>
             </a>
-            <a href="https://twitter.com/koushindra12" target="_blank" rel="noopener" aria-label="Twitter"
+            <a href="https://twitter.com/koushindra12" target="_blank" rel="noopener noreferrer" aria-label="Twitter"
               id="footerTwitter">
-              <i class="fab fa-x-twitter"></i>
+              <i class="fab fa-x-twitter" aria-hidden="true"></i>
             </a>
           </div>
         </div>
@@ -1120,7 +1264,7 @@
           <h4>Sections</h4>
           <ul>
             <li><a href="#certificates">Certificates</a></li>
-            <li><a href="#education">Education</a></li>
+            <li><a href="#education">Journey</a></li>
             <li><a href="#achievements">Achievements</a></li>
             <li><a href="#contact">Contact</a></li>
           </ul>
@@ -1128,29 +1272,32 @@
 
         <div class="footer-contact">
           <h4>Contact Info</h4>
-          <p><i class="fas fa-envelope"></i> koushindarkumar728@gmail.com</p>
-          <p><i class="fas fa-map-marker-alt"></i> Nanauta, UP, India</p>
-          <p><i class="fas fa-graduation-cap"></i> B.Tech CSE, 2023–2027</p>
-          <a href="Koushindra.pdf" download class="btn btn-outline btn-sm" style="margin-top:16px" id="footerResumeBtn">
-            <i class="fas fa-download"></i> Download Resume
-          </a>
+          <p><i class="fas fa-envelope" aria-hidden="true"></i> koushindarkumar728@gmail.com</p>
+          <p><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Nanauta, UP, India</p>
+          <p><i class="fas fa-graduation-cap" aria-hidden="true"></i> B.Tech CSE, 2023–2027</p>
+          <div class="footer-resume-btns">
+            <a href="Koushindra.pdf" download="Koushindra.pdf" class="btn btn-outline btn-sm" id="footerResumeBtn">
+              <i class="fas fa-download" aria-hidden="true"></i> Download CV
+            </a>
+            <a href="Koushindra.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm"
+              id="footerViewBtn">
+              <i class="fas fa-eye" aria-hidden="true"></i> View CV
+            </a>
+          </div>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <p>&copy; 2026 <strong>Koushindra Kumar</strong>. Crafted with <span class="heart">❤️</span> in India.</p>
-<<<<<<< HEAD
-      
-=======
-        <p>Built with HTML, CSS &amp; JS</p>
->>>>>>> 51adaa254985e4533926d5fc2f8357313cf399a7
+        <p>&copy; 2026 <strong>Koushindra Kumar</strong>. Crafted with <span class="heart" aria-label="love">❤️</span>
+          in India.</p>
+        <p class="footer-tech">Built with HTML, CSS &amp; JavaScript</p>
       </div>
     </div>
   </footer>
 
   <!-- Back to Top -->
-  <button class="back-to-top" id="backToTop" aria-label="Back to top">
-    <i class="fas fa-chevron-up"></i>
+  <button type="button" class="back-to-top" id="backToTop" aria-label="Back to top">
+    <i class="fas fa-chevron-up" aria-hidden="true"></i>
   </button>
 
   <!-- Script -->
